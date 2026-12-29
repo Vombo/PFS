@@ -1,4 +1,4 @@
-# PFS · Abordagem dos Perfis (PWA), versão 2.2.1
+# PFS · Abordagem dos Perfis (PWA), versão 2.3
 
 Site em HTML, CSS e JavaScript puro. Os dados ficam só no navegador do aparelho (localStorage).
 
@@ -19,12 +19,19 @@ Abrindo assim, o modo offline e o botão "Instalar" não funcionam: eles precisa
 - `js/estado.js`: os dados abertos no momento.
 - `js/tela-visualizacoes.js`, `tela-perfis.js`, `tela-grafico.js`, `tela-eventos.js`, `tela-historico.js`, `tela-config.js`: uma tela cada.
 - `js/grafico-linhas.js`: desenho dos gráficos mensal e anual.
+- `js/sincronizar.js`: troca de dados entre dois aparelhos por QR Code.
+- `js/bibliotecas/`: código de terceiros usado na sincronização (licenças em `LICENCAS.txt`).
 - `js/app.js`: navegação, backup e instalação.
 - `sw.js`: guarda os arquivos para uso offline. Ao alterar qualquer arquivo, aumente `VERSAO`. O número mostrado em Sobre é o `VERSAO_SITE`, em `js/app.js`, junto com os links do GitHub (`LINKS`).
 
 ## Visualização Geral
 - Existe sempre e mostra todos os perfis. Um perfil pode ser só da Geral ou de uma visualização (e aí aparece nas duas).
 - Um registro feito na Geral é salvo em cada visualização, e os registros de cada visualização aparecem na Geral.
+
+## Sincronização por QR Code
+- Os dois aparelhos trocam os dados direto, com criptografia. O servidor público do PeerJS só apresenta um ao outro e não recebe os perfis.
+- De cada item fica a mudança mais recente, inclusive exclusões.
+- Se o endereço do site mudar, atualize `SITE` no começo de `js/sincronizar.js`.
 
 ## Como as médias são feitas
 - Cada registro entra na semana do mês em que termina: dias 1–7, 8–14, 15–21, 22–28 ou 29 até o fim.
