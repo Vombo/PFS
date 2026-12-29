@@ -25,6 +25,7 @@ const Config = (() => {
       recentes: 'Mais recentes primeiro', antigos: 'Mais antigos primeiro',
       importancia: 'Mais importantes primeiro', impacto: 'Maior influência primeiro',
     },
+    tags: { usadas: 'Mais usadas primeiro', nome: 'Nome (A a Z)', impacto: 'Maior influência nos eventos primeiro' },
     visualizacoes: {
       nome: 'Nome (A a Z)', perfis: 'Com mais perfis primeiro',
       novos: 'Criadas por último primeiro', antigos: 'Criadas primeiro',
@@ -35,6 +36,7 @@ const Config = (() => {
     perfis: { ordem: 'nome', exibicao: 'grade' },
     eventos: { ordem: 'recentes', exibicao: 'linha' },
     visualizacoes: { ordem: 'nome', exibicao: 'grade' },
+    tags: { ordem: 'usadas', exibicao: 'grade' },
   };
 
   const escolha = (valor, opcoes, padrao) => (Object.hasOwn(opcoes, valor) ? valor : padrao);
@@ -49,6 +51,7 @@ const Config = (() => {
       esquema: escolha(b.esquema, ESQUEMAS, PADRAO.esquema),
       menu: b.menu !== false,
       perfis: lista('perfis'), eventos: lista('eventos'), visualizacoes: lista('visualizacoes'),
+      tags: lista('tags'),
     };
   }
 

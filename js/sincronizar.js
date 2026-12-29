@@ -5,8 +5,8 @@
  * Como funciona:
  *  1. Um aparelho mostra um QR Code com um link. Depois do "#/parear/" há um código
  *     de uso único: metade é o endereço da conversa e metade é uma chave secreta.
- *  2. O outro lê o código. O servidor público do PeerJS só apresenta um ao outro;
- *     depois a conversa é direta (WebRTC).
+ *  2. O outro lê o código. O servidor público do PeerJS apresenta um ao outro;
+ *     depois a conversa é direta (WebRTC) ou, se a rede impedir, repassada por ele.
  *  3. Tudo é criptografado com a chave do QR Code (AES-GCM), que o servidor não conhece.
  *  4. Cada aparelho junta os dados do outro com os seus (Armazenamento.mesclar).
  */

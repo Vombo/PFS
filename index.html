@@ -26,7 +26,8 @@
   <nav id="menu" class="menu" aria-label="Menu principal">
     <a class="aba" data-aba="visualizacoes" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Visualizações</a>
     <a class="aba" data-aba="eventos" href="#/eventos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>Eventos</a>
-    <a class="aba" data-aba="dados" href="#/dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.7"/><path d="M5 6v12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6M5 12c0 1.5 3.1 2.7 7 2.700s7-1.2 7-2.7"/></svg>Dados</a>
+    <a class="aba" data-aba="tags" href="#/tags"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5V11l8.5 8.5a1.5 1.5 0 0 0 2.1 0l4.9-4.9a1.5 1.5 0 0 0 0-2.1L11 4H5.5A1.5 1.5 0 0 0 4 5.5z"/><circle cx="8.3" cy="8.3" r="1.1"/></svg>Tags</a>
+    <a class="aba" data-aba="dados" href="#/dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.7"/><path d="M5 6v12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg>Dados</a>
     <a class="aba" data-aba="config" href="#/config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.7"/><circle cx="9" cy="17" r="2.7"/></svg>Configuração</a>
     <a class="aba" data-aba="sobre" href="#/sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.1"/></svg>Sobre</a>
   </nav>
@@ -153,6 +154,29 @@
       <p id="vazio-eventos" class="vazio" hidden></p>
     </section>
 
+    <!-- ===== Tela: Tags ===== -->
+    <section id="tela-tags" class="tela">
+      <div id="tags-todas">
+        <h1>Tags</h1>
+        <p class="intro">Todas as tags usadas em seus perfis e eventos. Abra uma para ver o que ela reúne.</p>
+        <div class="ferramentas"><input id="busca-tags" type="search" placeholder="Buscar tag" aria-label="Buscar tags"></div>
+        <div id="lista-tags" class="grade"></div>
+        <p id="vazio-tags" class="vazio" hidden></p>
+      </div>
+      <div id="tag-aberta" hidden>
+        <a class="voltar" href="#/tags">‹ Tags</a>
+        <h1 id="tag-nome"></h1>
+        <p id="tag-resumo" class="intro"></p>
+        <h2>Perfis</h2>
+        <p class="dica">O grau é o número escrito depois da tag no perfil, como em "Social - 3".</p>
+        <ul id="tag-perfis" class="linhas"></ul>
+        <p id="vazio-tag-perfis" class="vazio">Nenhum perfil usa esta tag.</p>
+        <h2>Eventos</h2>
+        <ul id="lista-eventos-tag"></ul>
+        <p id="vazio-tag-eventos" class="vazio">Nenhum evento usa esta tag.</p>
+      </div>
+    </section>
+
     <!-- ===== Tela: Dados ===== -->
     <section id="tela-dados" class="tela">
       <h1>Seus dados</h1>
@@ -209,6 +233,11 @@
           <h3>Visualizações</h3>
           <div class="opcao"><span id="rot-visualizacoes">Exibição</span><div class="escolhas" id="config-visualizacoes-exibicao" role="radiogroup" aria-labelledby="rot-visualizacoes"></div></div>
           <label class="opcao"><span>Ordem</span><select id="config-visualizacoes-ordem" name="visualizacoes-ordem"></select></label>
+        </div>
+        <div class="cartao">
+          <h3>Tags</h3>
+          <div class="opcao"><span id="rot-tags">Exibição</span><div class="escolhas" id="config-tags-exibicao" role="radiogroup" aria-labelledby="rot-tags"></div></div>
+          <label class="opcao"><span>Ordem</span><select id="config-tags-ordem" name="tags-ordem"></select></label>
         </div>
       </div>
       <button id="btn-restaurar-config" class="botao">Restaurar aparência e listas</button>
@@ -445,6 +474,7 @@
   <script src="js/tela-perfis.js"></script>
   <script src="js/tela-grafico.js"></script>
   <script src="js/tela-eventos.js"></script>
+  <script src="js/tela-tags.js"></script>
   <script src="js/grafico-linhas.js"></script>
   <script src="js/tela-historico.js"></script>
   <script src="js/sincronizar.js"></script>

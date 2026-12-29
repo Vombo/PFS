@@ -84,7 +84,7 @@ const TelaEventos = (() => {
   $('#busca-eventos').addEventListener('input', renderizar);
   $('#btn-novo-evento').addEventListener('click', () => abrir(null));
   $('#btn-novo-evento-vis').addEventListener('click', () => abrir(null, App.vid()));
-  ['#lista-eventos', '#lista-eventos-vis'].forEach(l => $(l).addEventListener('click', e => {
+  ['#lista-eventos', '#lista-eventos-vis', '#lista-eventos-tag'].forEach(l => $(l).addEventListener('click', e => {
     const b = e.target.closest('[data-evento]');
     if (b) abrir(b.dataset.evento);
   }));
@@ -221,5 +221,5 @@ const TelaEventos = (() => {
     });
   }
 
-  return { renderizar, daVisualizacao, queAfetam };
+  return { renderizar, desenhar, daVisualizacao, queAfetam };
 })();

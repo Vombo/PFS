@@ -418,6 +418,19 @@ svg text { font-family: inherit; }
 .linha-nivel .eventos-semana { grid-column: 2 / -1; }
 .linha-nivel .eventos-semana:empty { display: none; }
 
+/* ===== Tags ===== */
+#tag-nome { overflow-wrap: anywhere; }
+#tag-aberta h2 { margin-top: 1.25rem; }
+#tag-aberta .linhas { margin-top: .6rem; }
+.perfil-tag { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 5rem; align-items: center; gap: .4rem .9rem; }
+.perfil-tag .estado { align-self: center; }
+.perfil-tag .grau { text-align: right; }
+@media (max-width: 600px) {
+  .perfil-tag { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .perfil-tag .estado { grid-column: 2; grid-row: 2; justify-self: start; }
+  .perfil-tag .grau { grid-column: 3; grid-row: 1; }
+}
+
 /* ===== Sincronização por QR Code ===== */
 .janela-sinc { width: min(480px, 100%); overflow-y: auto; }
 .corpo-sinc { display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem 1rem 1.3rem; }

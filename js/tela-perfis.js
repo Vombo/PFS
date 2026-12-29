@@ -242,7 +242,7 @@ const TelaPerfis = (() => {
   function abrir(id, paiId) {
     const p = id ? Estado.perfil(id) : null;
     if (id && !p) return;
-    vid = App.vid();
+    vid = App.vid() || Perfis.GERAL; // fora de uma visualização (aba Tags), vale a Geral
     editandoId = p ? p.id : null;
     icone = p ? p.icone : null;
     form.reset();

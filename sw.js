@@ -4,7 +4,7 @@
  * Sempre que mudar algum arquivo, aumente o número em VERSAO para
  * que os aparelhos baixem a versão nova.
  */
-const VERSAO = 'pfs-v2-3';
+const VERSAO = 'pfs-v2-4';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const ARQUIVOS = [
   './js/tela-perfis.js',
   './js/tela-grafico.js',
   './js/tela-eventos.js',
+  './js/tela-tags.js',
   './js/grafico-linhas.js',
   './js/tela-historico.js',
   './js/sincronizar.js',

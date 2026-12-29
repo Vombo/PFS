@@ -4,7 +4,7 @@
  */
 const TelaConfig = (() => {
   const { $, $$ } = U;
-  const LISTAS = ['perfis', 'eventos', 'visualizacoes'];
+  const LISTAS = ['perfis', 'eventos', 'visualizacoes', 'tags'];
 
   // Botões de escolha única (radio com aparência de botão)
   const escolhas = (nome, opcoes, atual, extra = () => '') => Object.entries(opcoes).map(([v, texto]) => `

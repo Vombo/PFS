@@ -5,10 +5,11 @@
  * Endereços usados (depois do #):
  *   #/                      lista de visualizações
  *   #/v/ID/perfis           dentro de uma visualização (perfis, grafico, historico ou eventos)
+ *   #/tags                  todas as tags; #/tags/NOME abre uma
  *   #/eventos   #/dados   #/config   #/sobre
  *   #/parear/CODIGO         link do QR Code de sincronização
  */
-const VERSAO_SITE = '2.3';
+const VERSAO_SITE = '2.4';
 
 // Links da aba Sobre. Cole o endereço entre as aspas; vazio aparece como "em breve".
 const LINKS = {
@@ -65,7 +66,7 @@ const App = (() => {
     if (secao === 'v') {
       try { vis = Estado.visualizacao(decodeURIComponent(id || '')); } catch { /* endereço inválido */ }
     }
-    const tela = vis ? 'vis' : ['eventos', 'dados', 'config', 'sobre'].includes(secao) ? secao : 'visualizacoes';
+    const tela = vis ? 'vis' : ['eventos', 'tags', 'dados', 'config', 'sobre'].includes(secao) ? secao : 'visualizacoes';
     vidAtual = vis ? vis.id : null;
 
     $$('.tela').forEach(s => s.classList.toggle('ativa', s.id === 'tela-' + tela));
@@ -88,7 +89,11 @@ const App = (() => {
       $$('.parte').forEach(p => p.classList.toggle('ativa', p.id === 'parte-' + parte));
       PARTES[parte].renderizar(vis.id);
     } else if (tela === 'eventos') TelaEventos.renderizar();
-    else if (tela === 'dados') renderizarDados();
+    else if (tela === 'tags') {
+      let tag = '';
+      try { tag = decodeURIComponent(id || ''); } catch { /* endereço inválido */ }
+      TelaTags.renderizar(tag);
+    } else if (tela === 'dados') renderizarDados();
     else if (tela === 'config') TelaConfig.renderizar();
     else if (tela === 'sobre') renderizarSobre();
     else TelaVisualizacoes.renderizar();
