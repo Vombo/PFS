@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PFS · Abordagem dos Perfis</title>
+  <meta name="description" content="Crie, organize e acompanhe seus perfis no sistema Percepção por Fragmentação Selecionada.">
+  <meta name="theme-color" content="#3b3f8c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <button id="btn-menu" class="btn-menu" aria-controls="menu" aria-expanded="false" aria-label="Mostrar menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="marca" href="#/">
+      <img src="icons/icon-192.png" alt="" width="32" height="32">
+      <span>PFS</span>
+    </a>
+  </header>
+
+  <nav id="menu" class="menu" aria-label="Menu principal">
+    <a class="aba" data-aba="visualizacoes" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Visualizações</a>
+    <a class="aba" data-aba="eventos" href="#/eventos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>Eventos</a>
+    <a class="aba" data-aba="dados" href="#/dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.7"/><path d="M5 6v12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6M5 12c0 1.5 3.1 2.7 7 2.700s7-1.2 7-2.7"/></svg>Dados</a>
+    <a class="aba" data-aba="config" href="#/config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.7"/><circle cx="9" cy="17" r="2.7"/></svg>Configuração</a>
+    <a class="aba" data-aba="sobre" href="#/sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.1"/></svg>Sobre</a>
+  </nav>
+  <div id="fundo-menu" class="fundo-menu"></div>
+
+  <main>
+    <!-- ===== Tela: lista de visualizações ===== -->
+    <section id="tela-visualizacoes" class="tela">
+      <div class="barra-tela">
+        <h1>Suas visualizações</h1>
+        <button id="btn-nova-vis" class="botao primario">+ Nova visualização</button>
+      </div>
+      <p class="intro">Cada visualização é uma forma diferente de enxergar você mesmo, com seus próprios perfis, relações e histórico. A Geral reúne todos os perfis.</p>
+      <div id="lista-vis" class="grade"></div>
+      <p id="vazio-vis" class="vazio" hidden>Comece pela Geral ou crie uma visualização separada, por exemplo "Vida pessoal" ou "Trabalho".</p>
+    </section>
+
+    <!-- ===== Tela: dentro de uma visualização ===== -->
+    <section id="tela-vis" class="tela">
+      <a class="voltar" href="#/">‹ Visualizações</a>
+      <div class="barra-tela">
+        <h1 id="vis-nome"></h1>
+        <button id="btn-editar-vis" class="botao">Editar visualização</button>
+      </div>
+      <p id="vis-descricao" class="intro"></p>
+      <nav class="subabas" aria-label="Partes da visualização">
+        <a data-parte="perfis">Perfis</a>
+        <a data-parte="grafico">Gráfico</a>
+        <a data-parte="historico">Histórico</a>
+        <a data-parte="eventos">Eventos</a>
+      </nav>
+
+      <!-- Perfis -->
+      <div id="parte-perfis" class="parte">
+        <div class="ferramentas">
+          <input id="busca" type="search" placeholder="Buscar por nome ou tag" aria-label="Buscar perfis">
+          <button id="btn-novo-perfil" class="botao primario">+ Novo perfil</button>
+        </div>
+        <div id="resumo" class="resumo"></div>
+        <div id="lista-perfis" class="grade"></div>
+        <p id="vazio-perfis" class="vazio" hidden></p>
+      </div>
+
+      <!-- Gráfico de influências -->
+      <div id="parte-grafico" class="parte">
+        <p id="vazio-grafico" class="vazio" hidden></p>
+        <div id="area-grafico">
+          <div class="legenda-grafico">
+            <span><i class="traco pos"></i>Influência positiva</span>
+            <span><i class="traco neg"></i>Influência negativa</span>
+            <span><i class="traco sub"></i>Subperfil</span>
+          </div>
+          <div id="grafico-influencia" class="quadro"></div>
+          <p class="dica">Quanto mais grossa a linha, mais forte a influência. Toque em um perfil para ver só as ligações dele, ou arraste para mudar de lugar.</p>
+          <div id="detalhe-no" class="cartao" hidden></div>
+          <details class="tabela-extra">
+            <summary>Ver influências em tabela</summary>
+            <div id="tabela-influencia" class="rolagem"></div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Histórico -->
+      <div id="parte-historico" class="parte">
+        <p id="vazio-historico" class="vazio" hidden></p>
+        <div id="area-historico">
+          <div class="barra-tela">
+            <h2>Registros semanais</h2>
+            <button id="btn-novo-registro" class="botao primario">+ Adicionar registro</button>
+          </div>
+          <p id="situacao-registro" class="intro"></p>
+          <ul id="lista-registros" class="linhas"></ul>
+          <button id="btn-mais-registros" class="botao" hidden></button>
+
+          <div id="painel">
+            <div class="barra-tela painel-topo">
+              <h2>Painel</h2>
+              <label class="marcar"><input type="checkbox" id="com-subperfis"> Incluir subperfis</label>
+              <div class="mes-nav">
+                <button id="mes-anterior" class="botao" aria-label="Mês anterior">‹</button>
+                <strong id="mes-atual" aria-live="polite"></strong>
+                <button id="mes-seguinte" class="botao" aria-label="Mês seguinte">›</button>
+              </div>
+            </div>
+            <div class="quadro">
+              <h3>Perfis mais valorizados no mês</h3>
+              <div id="tabela-ranking" class="rolagem"></div>
+            </div>
+            <div id="legenda-linhas" class="legenda-linhas"></div>
+            <div class="quadro">
+              <h3 id="titulo-mensal"></h3>
+              <p class="dica">Nível médio de cada semana do mês.</p>
+              <div id="grafico-mensal"></div>
+            </div>
+            <div class="quadro">
+              <h3 id="titulo-anual"></h3>
+              <p class="dica">Cada mês é a média das suas semanas.</p>
+              <div id="grafico-anual"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eventos associados -->
+      <div id="parte-eventos" class="parte">
+        <div class="barra-tela">
+          <h2>Eventos associados</h2>
+          <button id="btn-novo-evento-vis" class="botao primario">+ Novo evento</button>
+        </div>
+        <ul id="lista-eventos-vis"></ul>
+        <p id="vazio-eventos-vis" class="vazio" hidden></p>
+      </div>
+    </section>
+
+    <!-- ===== Tela: Eventos (de todas as visualizações) ===== -->
+    <section id="tela-eventos" class="tela">
+      <div class="barra-tela">
+        <h1>Eventos</h1>
+        <button id="btn-novo-evento" class="botao primario">+ Novo evento</button>
+      </div>
+      <p class="intro">Seu diário: acontecimentos, sentimentos e momentos que mexeram com seus perfis.</p>
+      <div class="ferramentas"><input id="busca-eventos" type="search" placeholder="Buscar por texto, tag, perfil ou visualização" aria-label="Buscar eventos"></div>
+      <ul id="lista-eventos"></ul>
+      <p id="vazio-eventos" class="vazio" hidden></p>
+    </section>
+
+    <!-- ===== Tela: Dados ===== -->
+    <section id="tela-dados" class="tela">
+      <h1>Seus dados</h1>
+      <p>Tudo fica salvo <strong>somente neste aparelho</strong>, neste navegador. Nada é enviado para a internet. Baixe um backup com frequência e use-o para levar seus perfis a outro aparelho.</p>
+      <div class="grade">
+        <div class="cartao">
+          <h2>Baixar backup</h2>
+          <p>Gera um arquivo <code>.json</code> com visualizações, perfis, ícones, eventos e registros.</p>
+          <button id="btn-exportar" class="botao primario">Baixar arquivo</button>
+        </div>
+        <div class="cartao">
+          <h2>Carregar backup</h2>
+          <p>Substitui os dados deste aparelho pelos do arquivo. Aceita também backups de versões anteriores.</p>
+          <label class="botao arquivo">Escolher arquivo<input id="input-importar" type="file" accept=".json,application/json"></label>
+        </div>
+        <div class="cartao">
+          <h2>Instalar aplicativo</h2>
+          <p id="dica-instalar"></p>
+          <button id="btn-instalar" class="botao" disabled>Instalar</button>
+        </div>
+        <div class="cartao">
+          <h2>Apagar tudo</h2>
+          <p>Remove todos os dados deste aparelho. Baixe um backup antes.</p>
+          <button id="btn-apagar-tudo" class="botao perigo">Apagar dados</button>
+        </div>
+      </div>
+      <p id="info-armazenamento" class="dica"></p>
+    </section>
+
+    <!-- ===== Tela: Configuração ===== -->
+    <section id="tela-config" class="tela">
+      <h1>Configuração</h1>
+      <p class="intro">As escolhas valem na hora e ficam salvas só neste aparelho.</p>
+
+      <h2>Aparência</h2>
+      <div class="cartao">
+        <div class="opcao"><span id="rot-modo">Modo</span><div class="escolhas" id="config-modo" role="radiogroup" aria-labelledby="rot-modo"></div></div>
+        <div class="opcao"><span id="rot-esquema">Esquema de cores</span><div class="escolhas" id="config-esquema" role="radiogroup" aria-labelledby="rot-esquema"></div></div>
+      </div>
+
+      <h2>Ordem e exibição das listas</h2>
+      <div class="grade">
+        <div class="cartao">
+          <h3>Perfis</h3>
+          <div class="opcao"><span id="rot-perfis">Exibição</span><div class="escolhas" id="config-perfis-exibicao" role="radiogroup" aria-labelledby="rot-perfis"></div></div>
+          <label class="opcao"><span>Ordem</span><select id="config-perfis-ordem" name="perfis-ordem"></select></label>
+        </div>
+        <div class="cartao">
+          <h3>Eventos</h3>
+          <div class="opcao"><span id="rot-eventos">Exibição</span><div class="escolhas" id="config-eventos-exibicao" role="radiogroup" aria-labelledby="rot-eventos"></div></div>
+          <label class="opcao"><span>Ordem</span><select id="config-eventos-ordem" name="eventos-ordem"></select></label>
+        </div>
+        <div class="cartao">
+          <h3>Visualizações</h3>
+          <div class="opcao"><span id="rot-visualizacoes">Exibição</span><div class="escolhas" id="config-visualizacoes-exibicao" role="radiogroup" aria-labelledby="rot-visualizacoes"></div></div>
+          <label class="opcao"><span>Ordem</span><select id="config-visualizacoes-ordem" name="visualizacoes-ordem"></select></label>
+        </div>
+      </div>
+      <button id="btn-restaurar-config" class="botao">Restaurar padrão</button>
+    </section>
+
+    <!-- ===== Tela: Sobre ===== -->
+    <section id="tela-sobre" class="tela">
+      <h1>Sobre</h1>
+      <p class="intro">O PFS (Percepção por Fragmentação Selecionada) ajuda você a criar, organizar e acompanhar seus perfis: pequenas versões de si mesmo.</p>
+      <dl class="cartao sobre">
+        <div><dt>Versão</dt><dd id="sobre-versao"></dd></div>
+        <!-- Os endereços ficam em LINKS, no começo do js/app.js -->
+        <div><dt>Site</dt><dd data-link="site"></dd></div>
+        <div><dt>Desenvolvedor</dt><dd>Vombo</dd></div>
+        <div><dt>Referência</dt><dd data-link="referencia"></dd></div>
+        <div><dt>Suporte ao projeto</dt><dd>A definir</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- ===== Janela: visualização ===== -->
+  <dialog id="janela-vis" class="janela" aria-labelledby="titulo-vis">
+    <form method="dialog">
+      <div class="janela-topo">
+        <h2 id="titulo-vis"></h2>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+      </div>
+      <div class="campos">
+        <label class="campo largo"><span>Nome *</span>
+          <input name="nome" required maxlength="60" placeholder="Ex.: Vida pessoal, Trabalho, Papéis sociais"></label>
+        <label class="campo largo"><span>Descrição</span>
+          <textarea name="descricao" rows="4" placeholder="Que parte ou visão de você esta visualização mostra?"></textarea></label>
+      </div>
+      <div class="janela-rodape">
+        <button type="button" class="botao perigo" data-excluir>Excluir</button>
+        <span class="espaco"></span>
+        <button type="button" class="botao" data-fechar>Cancelar</button>
+        <button type="submit" class="botao primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Janela: perfil ===== -->
+  <dialog id="janela-perfil" class="janela" aria-labelledby="titulo-perfil">
+    <form method="dialog">
+      <div class="janela-topo">
+        <h2 id="titulo-perfil"></h2>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+      </div>
+
+      <div class="campos">
+        <label class="campo largo"><span>Nome do perfil *</span>
+          <input name="nome" required maxlength="60" placeholder="Ex.: Fragilidade, Artístico, Festeiro"></label>
+
+        <label class="campo largo" id="bloco-visualizacao"><span>Visualização</span>
+          <select name="visualizacaoId"></select>
+          <small>Todo perfil também aparece na visualização Geral.</small></label>
+
+        <label class="campo"><span>Perfil-pai</span>
+          <select name="paiId"></select>
+          <small id="nota-pai"></small></label>
+
+        <label class="campo"><span>Cor</span>
+          <input name="cor" type="color"></label>
+
+        <div class="campo largo">
+          <span>Ícone</span>
+          <div class="campo-icone">
+            <span id="previa-icone"></span>
+            <div>
+              <div class="botoes">
+                <label class="botao arquivo">Enviar imagem<input id="input-icone" type="file" accept="image/png,image/jpeg,image/webp"></label>
+                <button type="button" id="btn-tirar-icone" class="botao">Remover</button>
+              </div>
+              <small>Use uma imagem quadrada (1:1) e em boa resolução, de preferência 512 × 512 px ou mais, em PNG, JPG ou WebP. Se ela não for quadrada, só o centro aparece. O site guarda uma cópia leve de 256 × 256 px.</small>
+              <small id="aviso-icone" class="alerta" role="status"></small>
+            </div>
+          </div>
+        </div>
+
+        <label class="campo largo"><span>Nível de Valorização: <output id="saida-nivel"></output> / 20</span>
+          <input name="nivel" type="range" min="0" max="20" step="1">
+          <small id="nota-nivel"></small></label>
+
+        <label class="campo largo"><span>Valor ideal: <output id="saida-ideal"></output> / 20</span>
+          <input name="ideal" type="range" min="0" max="20" step="1">
+          <small>O equilíbrio é 10. Mude só se for uma escolha consciente.</small></label>
+
+        <label class="campo largo"><span>Visão</span>
+          <textarea name="visao" rows="3" placeholder="Como este perfil veria a vida, o mundo e as pessoas se estivesse acima de todos os outros?"></textarea></label>
+
+        <label class="campo largo"><span>Características</span>
+          <textarea name="caracteristicas" rows="3" placeholder="Uma por linha"></textarea></label>
+
+        <label class="campo"><span>Atividades favoráveis</span>
+          <textarea name="atividadesFav" rows="3" placeholder="Aumentam o nível. Uma por linha"></textarea></label>
+        <label class="campo"><span>Atividades desfavoráveis</span>
+          <textarea name="atividadesDesfav" rows="3" placeholder="Diminuem o nível. Uma por linha"></textarea></label>
+
+        <label class="campo largo"><span>Pensamentos</span>
+          <textarea name="pensamentos" rows="3" placeholder="Um por linha"></textarea></label>
+
+        <label class="campo"><span>Exemplos de hipervalorização</span>
+          <textarea name="exemplosHiper" rows="3" placeholder="Momentos em que este perfil tomou conta. Um por linha"></textarea></label>
+        <label class="campo"><span>Exemplos de desvalorização</span>
+          <textarea name="exemplosDesvalor" rows="3" placeholder="Momentos em que este perfil foi deixado de lado. Um por linha"></textarea></label>
+        <label class="campo largo" id="bloco-antigos"><span>Exemplos da versão anterior</span>
+          <textarea name="exemplosAntigos" rows="3"></textarea>
+          <small>Recorte cada linha para um dos dois campos acima. Quando este ficar vazio, ele some.</small></label>
+
+        <label class="campo largo"><span>Tags</span>
+          <input name="tags" placeholder="Ex.: Social - 3, Saúde - 2, Trabalho">
+          <small>Separe por vírgula. O número depois do traço é o grau em que eventos afetam este perfil.</small></label>
+
+        <details class="largo secao-influencia" id="secao-influencia">
+          <summary>Influência <span id="conta-influencia"></span></summary>
+          <p class="dica">Quanto este perfil influencia cada um dos outros. De −20 a −1, ele puxa o outro para baixo; de +1 a +20, puxa para cima. Zero não aparece no gráfico. Para ligar perfis de visualizações diferentes, abra o perfil pela Geral.</p>
+          <div id="linhas-influencia"></div>
+          <button type="button" id="btn-add-influencia" class="botao">+ Adicionar influência</button>
+          <div id="influencia-recebida"></div>
+        </details>
+      </div>
+
+      <div class="janela-rodape">
+        <button type="button" class="botao perigo" data-excluir>Excluir</button>
+        <span class="espaco"></span>
+        <button type="button" class="botao" data-fechar>Cancelar</button>
+        <button type="submit" class="botao primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Janela: evento ===== -->
+  <dialog id="janela-evento" class="janela" aria-labelledby="titulo-evento">
+    <form method="dialog">
+      <div class="janela-topo">
+        <h2 id="titulo-evento"></h2>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+      </div>
+      <div class="campos">
+        <label class="campo largo"><span>Título *</span>
+          <input name="titulo" required maxlength="100" placeholder="Ex.: Mudança de emprego, Conversa difícil"></label>
+        <label class="campo"><span>Data</span>
+          <input name="data" type="date" required></label>
+        <label class="campo"><span>Tamanho / importância</span>
+          <select name="importancia">
+            <option value="pequena">Pequena</option>
+            <option value="media">Média</option>
+            <option value="grande">Grande</option>
+          </select></label>
+        <label class="campo largo"><span>Descrição</span>
+          <textarea name="descricao" rows="5" placeholder="O que aconteceu e como você se sentiu?"></textarea></label>
+
+        <div class="campo largo">
+          <span>Tags</span>
+          <small>Nível de influência do evento, de −20 a +20.</small>
+          <div id="evento-tags"></div>
+          <div><button type="button" id="btn-add-tag" class="botao">+ Adicionar tag</button></div>
+          <datalist id="tags-conhecidas"></datalist>
+        </div>
+        <div class="campo largo">
+          <span>Visualizações e perfis impactados</span>
+          <small id="nota-evento-vis"></small>
+          <div id="evento-vis"></div>
+        </div>
+      </div>
+      <div class="janela-rodape">
+        <button type="button" class="botao perigo" data-excluir>Excluir</button>
+        <span class="espaco"></span>
+        <button type="button" class="botao" data-fechar>Cancelar</button>
+        <button type="submit" class="botao primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Janela: registro semanal ===== -->
+  <dialog id="janela-registro" class="janela" aria-labelledby="titulo-registro">
+    <form method="dialog">
+      <div class="janela-topo">
+        <h2 id="titulo-registro"></h2>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+      </div>
+      <div class="campos">
+        <label class="campo"><span>Último dia da semana</span>
+          <input name="data" type="date" required>
+          <small id="periodo-registro"></small></label>
+        <p class="campo dica" id="efeito-registro"></p>
+        <div class="campo largo">
+          <span>Nível de Valorização de cada perfil nessa semana</span>
+          <div id="niveis-registro"></div>
+        </div>
+        <label class="campo largo"><span>Observações</span>
+          <textarea name="nota" rows="3" placeholder="Opcional"></textarea></label>
+      </div>
+      <div class="janela-rodape">
+        <button type="button" class="botao perigo" data-excluir>Excluir</button>
+        <span class="espaco"></span>
+        <button type="button" class="botao" data-fechar>Cancelar</button>
+        <button type="submit" class="botao primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="dica-flutuante" class="dica-flutuante" hidden></div>
+  <div id="aviso" class="aviso" role="status" aria-live="polite" popover="manual"></div>
+
+  <!-- Scripts simples (sem módulos) para funcionar até abrindo o arquivo direto.
+       A ordem importa: primeiro as regras, depois as telas, por último o app.js. -->
+  <script src="js/util.js"></script>
+  <script src="js/perfis.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/tela-visualizacoes.js"></script>
+  <script src="js/tela-perfis.js"></script>
+  <script src="js/tela-grafico.js"></script>
+  <script src="js/tela-eventos.js"></script>
+  <script src="js/grafico-linhas.js"></script>
+  <script src="js/tela-historico.js"></script>
+  <script src="js/tela-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

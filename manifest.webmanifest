@@ -1,0 +1,16 @@
+{
+  "name": "PFS · Abordagem dos Perfis",
+  "short_name": "PFS",
+  "description": "Crie, organize e acompanhe seus perfis no sistema Percepção por Fragmentação Selecionada.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5fb",
+  "theme_color": "#3b3f8c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
