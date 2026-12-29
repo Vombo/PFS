@@ -12,6 +12,7 @@ const TelaConfig = (() => {
 
   function renderizar() {
     const c = Config.atual;
+    Sincronizar.mostrarUltima();
     $('#config-modo').innerHTML = escolhas('modo', Config.MODOS, c.modo);
     $('#config-esquema').innerHTML = escolhas('esquema', Config.ESQUEMAS, c.esquema,
       v => `<i class="amostra" data-esquema="${v}"></i>`);
@@ -24,6 +25,7 @@ const TelaConfig = (() => {
 
   $('#tela-config').addEventListener('change', e => {
     const { name, value } = e.target;
+    if (!name) return;
     const [lista, campo] = name.split('-');
     const salvou = Config.mudar(campo ? { [lista]: { [campo]: value } } : { [name]: value });
     if (!salvou) U.avisar('A mudança vale agora, mas não coube no espaço do navegador e vai se perder ao fechar.');

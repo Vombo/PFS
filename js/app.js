@@ -6,12 +6,13 @@
  *   #/                      lista de visualizações
  *   #/v/ID/perfis           dentro de uma visualização (perfis, grafico, historico ou eventos)
  *   #/eventos   #/dados   #/config   #/sobre
+ *   #/parear/CODIGO         link do QR Code de sincronização
  */
-const VERSAO_SITE = '2.2.1';
+const VERSAO_SITE = '2.3';
 
 // Links da aba Sobre. Cole o endereço entre as aspas; vazio aparece como "em breve".
 const LINKS = {
-  site: '',
+  site: 'https://github.com/Vombo/PFS',
   referencia: '',
 };
 
@@ -53,7 +54,13 @@ const App = (() => {
   // ---------- Navegação ----------
   function renderizar() {
     U.esconderDica();
-    const [secao, id, parteUrl] = location.hash.replace(/^#\/?/, '').split('/');
+    let [secao, id, parteUrl] = location.hash.replace(/^#\/?/, '').split('/');
+    if (secao === 'parear') {
+      // Tira o código da barra de endereço e do histórico, porque ele é secreto
+      history.replaceState(null, '', '#/config');
+      setTimeout(() => Sincronizar.abrirLink(id || ''));
+      secao = 'config';
+    }
     let vis = null;
     if (secao === 'v') {
       try { vis = Estado.visualizacao(decodeURIComponent(id || '')); } catch { /* endereço inválido */ }
@@ -159,7 +166,7 @@ const App = (() => {
       U.plural(d.registros.length, 'registro', 'registros')].join(', ');
     if (!confirm(`O arquivo tem ${conta(novos)}.\n\nEle vai substituir o que está neste aparelho (${conta(Estado.dados)}). Continuar?`)) return;
     Estado.dados = novos;
-    if (Estado.salvar()) U.avisar('Backup carregado.');
+    if (Estado.salvar({ carimbar: false })) U.avisar('Backup carregado.');
     renderizar();
   });
 

@@ -418,6 +418,26 @@ svg text { font-family: inherit; }
 .linha-nivel .eventos-semana { grid-column: 2 / -1; }
 .linha-nivel .eventos-semana:empty { display: none; }
 
+/* ===== Sincronização por QR Code ===== */
+.janela-sinc { width: min(480px, 100%); overflow-y: auto; }
+.corpo-sinc { display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem 1rem 1.3rem; }
+.corpo-sinc p { margin: 0; }
+.corpo-sinc h3 { font-size: 1.1rem; }
+.centro { justify-content: center; }
+/* Sempre preto no branco: no modo escuro muitas câmeras não leem o código invertido */
+.qr { width: min(300px, 100%); margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; }
+.qr svg { width: 100%; height: auto; }
+.sinc-estado { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; padding: 1.5rem 0; }
+.girando { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--borda); border-top-color: var(--primaria); animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .girando { animation-duration: 4s; } }
+.feito { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; font-size: 1.8rem; font-weight: 700; color: var(--ok); background: var(--ok-fundo); }
+.camera { display: flex; flex-direction: column; gap: .5rem; }
+.camera video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #000; }
+.colar { display: flex; flex-direction: column; gap: .4rem; font-size: .9rem; }
+.colar div { display: flex; gap: .5rem; }
+.colar input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: .5rem .7rem; border: 1px solid var(--borda); border-radius: 10px; background: var(--fundo); color: var(--texto); }
+
 /* ===== Aviso rápido ===== */
 .aviso {
   position: fixed; inset: auto auto 1.5rem 50%; transform: translateX(-50%); margin: 0; border: 0;

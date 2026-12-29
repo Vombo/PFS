@@ -156,7 +156,7 @@
     <!-- ===== Tela: Dados ===== -->
     <section id="tela-dados" class="tela">
       <h1>Seus dados</h1>
-      <p>Tudo fica salvo <strong>somente neste aparelho</strong>, neste navegador. Nada é enviado para a internet. Baixe um backup com frequência e use-o para levar seus perfis a outro aparelho.</p>
+      <p>Tudo fica salvo <strong>somente neste aparelho</strong>, neste navegador. Nenhum servidor guarda seus perfis: eles só saem daqui se você baixar um backup ou sincronizar com outro aparelho, em Configuração. Baixe um backup com frequência.</p>
       <div class="grade">
         <div class="cartao">
           <h2>Baixar backup</h2>
@@ -211,7 +211,18 @@
           <label class="opcao"><span>Ordem</span><select id="config-visualizacoes-ordem" name="visualizacoes-ordem"></select></label>
         </div>
       </div>
-      <button id="btn-restaurar-config" class="botao">Restaurar padrão</button>
+      <button id="btn-restaurar-config" class="botao">Restaurar aparência e listas</button>
+
+      <h2>Sincronizar aparelhos</h2>
+      <div class="cartao">
+        <p>Leia um QR Code para deixar dois aparelhos com os mesmos dados. Vale nos dois sentidos, sem conta e sem guardar nada na nuvem. Os dois precisam estar com o site aberto e com internet.</p>
+        <div class="botoes">
+          <button id="btn-mostrar-qr" class="botao primario">Mostrar QR Code</button>
+          <button id="btn-ler-qr" class="botao">Ler QR Code</button>
+        </div>
+        <p class="dica">De cada perfil, evento ou registro fica a mudança mais recente. Repita sempre que quiser atualizar o outro aparelho.</p>
+        <p id="ultima-sinc" class="dica"></p>
+      </div>
     </section>
 
     <!-- ===== Tela: Sobre ===== -->
@@ -412,6 +423,15 @@
     </form>
   </dialog>
 
+  <!-- ===== Janela: sincronização por QR Code ===== -->
+  <dialog id="janela-sinc" class="janela janela-sinc" aria-labelledby="titulo-sinc">
+    <div class="janela-topo">
+      <h2 id="titulo-sinc">Sincronizar aparelhos</h2>
+      <button type="button" class="fechar" id="fechar-sinc" aria-label="Fechar">×</button>
+    </div>
+    <div id="corpo-sinc" class="corpo-sinc" aria-live="polite"></div>
+  </dialog>
+
   <div id="dica-flutuante" class="dica-flutuante" hidden></div>
   <div id="aviso" class="aviso" role="status" aria-live="polite" popover="manual"></div>
 
@@ -427,6 +447,7 @@
   <script src="js/tela-eventos.js"></script>
   <script src="js/grafico-linhas.js"></script>
   <script src="js/tela-historico.js"></script>
+  <script src="js/sincronizar.js"></script>
   <script src="js/tela-config.js"></script>
   <script src="js/app.js"></script>
 </body>

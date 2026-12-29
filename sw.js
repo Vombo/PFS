@@ -4,7 +4,7 @@
  * Sempre que mudar algum arquivo, aumente o número em VERSAO para
  * que os aparelhos baixem a versão nova.
  */
-const VERSAO = 'pfs-v2-2-1';
+const VERSAO = 'pfs-v2-3';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -21,8 +21,12 @@ const ARQUIVOS = [
   './js/tela-eventos.js',
   './js/grafico-linhas.js',
   './js/tela-historico.js',
+  './js/sincronizar.js',
   './js/tela-config.js',
   './js/app.js',
+  './js/bibliotecas/peerjs.js',
+  './js/bibliotecas/qrcode.js',
+  './js/bibliotecas/jsqr.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
@@ -44,7 +48,8 @@ self.addEventListener('activate', evento => {
 
 // Tenta a internet primeiro (para pegar atualizações); se falhar, usa o que está guardado.
 self.addEventListener('fetch', evento => {
-  if (evento.request.method !== 'GET') return;
+  // Só os arquivos do próprio site
+  if (evento.request.method !== 'GET' || new URL(evento.request.url).origin !== self.location.origin) return;
   evento.respondWith(
     fetch(evento.request)
       .then(resposta => {

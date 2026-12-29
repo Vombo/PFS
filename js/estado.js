@@ -6,9 +6,9 @@ const Estado = {
   dados: Armazenamento.carregar(),
 
   // Salva no aparelho. Se não couber, desfaz a mudança e devolve false.
-  salvar() {
+  salvar(opcoes) {
     try {
-      Armazenamento.salvar(this.dados);
+      Armazenamento.salvar(this.dados, opcoes);
       return true;
     } catch (erro) {
       console.error(erro);
